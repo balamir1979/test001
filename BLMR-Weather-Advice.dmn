@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<dmn:definitions xmlns:dmn="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns="https://kie.apache.org/dmn/_376BFB22-631B-4286-B904-3746091A7599" xmlns:feel="http://www.omg.org/spec/DMN/20180521/FEEL/" xmlns:kie="http://www.drools.org/kie/dmn/1.2" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="_990E0412-1E8A-4D10-A804-D24A5A77C38F" name="BLMR-Weather-Advice" typeLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/" namespace="https://kie.apache.org/dmn/_376BFB22-631B-4286-B904-3746091A7599">
-  <dmn:extensionElements/>
+<?xml version="1.0" encoding="UTF-8" ?>
+<dmn:definitions xmlns:dmn="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns="https://kie.apache.org/dmn/_376BFB22-631B-4286-B904-3746091A7599" xmlns:feel="https://www.omg.org/spec/DMN/20230324/FEEL/" xmlns:kie="https://kie.org/dmn/extensions/1.0" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="_990E0412-1E8A-4D10-A804-D24A5A77C38F" name="BLMR-Weather-Advice" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" namespace="https://kie.apache.org/dmn/_376BFB22-631B-4286-B904-3746091A7599">
+  <dmn:extensionElements />
   <dmn:itemDefinition id="_54199AD5-1DED-4FD3-AAFD-ABB3C1A4B8CC" name="temperature" isCollection="false">
     <dmn:typeRef>string</dmn:typeRef>
     <dmn:allowedValues kie:constraintType="expression" id="_B6FF8CA9-3712-48F4-8860-B9ACEBCF9413">
-      <dmn:text>"cold","warm","hot"</dmn:text>
+      <dmn:text>&quot;cold&quot;,&quot;warm&quot;,&quot;hot&quot;</dmn:text>
     </dmn:allowedValues>
   </dmn:itemDefinition>
   <dmn:itemDefinition id="_07249564-A1D7-4639-99C1-7E323B18032A" name="weather" isCollection="false">
@@ -18,32 +18,24 @@
       <dmn:typeRef>boolean</dmn:typeRef>
     </dmn:itemComponent>
   </dmn:itemDefinition>
-  <dmn:inputData id="_36088349-4611-4369-97FC-5E46B0148988" name="Name">
-    <dmn:extensionElements/>
-    <dmn:variable id="_E0DE7551-39A0-43AE-BF7B-2A37B479C046" name="Name" typeRef="string"/>
-  </dmn:inputData>
   <dmn:decision id="_BB80F8D1-787D-4368-B83F-37E44756AFDB" name="Daily-Advice">
-    <dmn:extensionElements/>
-    <dmn:variable id="_DCDD9B26-4E47-4466-95D9-483C599A3D15" name="Daily-Advice" typeRef="string"/>
+    <dmn:extensionElements />
+    <dmn:variable id="_DCDD9B26-4E47-4466-95D9-483C599A3D15" name="Daily-Advice" typeRef="string" />
     <dmn:informationRequirement id="_DE5E250C-A82D-4905-BC2D-CBC51BA4CCD5">
-      <dmn:requiredInput href="#_36088349-4611-4369-97FC-5E46B0148988"/>
+      <dmn:requiredInput href="#_36088349-4611-4369-97FC-5E46B0148988" />
     </dmn:informationRequirement>
     <dmn:informationRequirement id="_46961050-0790-4936-B4B4-2466DC5D7AB2">
-      <dmn:requiredDecision href="#_897EEBD1-28DE-4CA8-8F1B-2D5C1D646FB3"/>
+      <dmn:requiredDecision href="#_897EEBD1-28DE-4CA8-8F1B-2D5C1D646FB3" />
     </dmn:informationRequirement>
     <dmn:literalExpression id="_B02844C7-ADA9-44E4-AF6F-72D8003F371D">
-      <dmn:text>if Name = "" then "Sorry, we don't have enough information to provide a response." else "Hellom "+Name+"! " + Weather-Advice</dmn:text>
+      <dmn:text>if Name = &quot;&quot; then &quot;Sorry, we don&apos;t have enough information to provide a response.&quot; else &quot;Hellom &quot;+Name+&quot;! &quot; + Weather-Advice</dmn:text>
     </dmn:literalExpression>
   </dmn:decision>
-  <dmn:inputData id="_293F236F-9AE2-444F-B06C-4BB289C2E1F7" name="Weather">
-    <dmn:extensionElements/>
-    <dmn:variable id="_25BB51FA-1D4C-41BA-B438-780FEE74D05E" name="Weather" typeRef="weather"/>
-  </dmn:inputData>
   <dmn:decision id="_897EEBD1-28DE-4CA8-8F1B-2D5C1D646FB3" name="Weather-Advice">
-    <dmn:extensionElements/>
-    <dmn:variable id="_A78FECF9-DD13-4F9D-9EC7-81FC1CEC86D0" name="Weather-Advice" typeRef="string"/>
+    <dmn:extensionElements />
+    <dmn:variable id="_A78FECF9-DD13-4F9D-9EC7-81FC1CEC86D0" name="Weather-Advice" typeRef="string" />
     <dmn:informationRequirement id="_375FD8DB-25FE-4E46-BED5-8DFC59109263">
-      <dmn:requiredInput href="#_293F236F-9AE2-444F-B06C-4BB289C2E1F7"/>
+      <dmn:requiredInput href="#_293F236F-9AE2-444F-B06C-4BB289C2E1F7" />
     </dmn:informationRequirement>
     <dmn:decisionTable id="_58C1D817-C95A-40F7-8F7F-00B7AF633324" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
       <dmn:input id="_CEB1FE81-0F06-4432-8689-52D7514EC7D0">
@@ -61,8 +53,8 @@
           <dmn:text>Weather.stormAlert</dmn:text>
         </dmn:inputExpression>
       </dmn:input>
-      <dmn:output id="_41C7E94F-C2DE-4413-B0C7-DD983B125909"/>
-      <dmn:annotation name="annotation-1"/>
+      <dmn:output id="_41C7E94F-C2DE-4413-B0C7-DD983B125909" />
+      <dmn:annotation name="annotation-1" />
       <dmn:rule id="_53A7FD3E-EB32-4E34-BD00-01B57E88BBED">
         <dmn:inputEntry id="_48425B94-20A0-4393-9D63-D47243709856">
           <dmn:text>-</dmn:text>
@@ -74,10 +66,10 @@
           <dmn:text>true</dmn:text>
         </dmn:inputEntry>
         <dmn:outputEntry id="_E66728FD-EBEB-4474-800D-0E671E4C871D">
-          <dmn:text>"stay home there is a storm alert"</dmn:text>
+          <dmn:text>&quot;stay home there is a storm alert&quot;</dmn:text>
         </dmn:outputEntry>
         <dmn:annotationEntry>
-          <dmn:text/>
+          <dmn:text></dmn:text>
         </dmn:annotationEntry>
       </dmn:rule>
       <dmn:rule id="_C0D87497-49C1-416B-A841-33CEBC1CB856">
@@ -85,16 +77,16 @@
           <dmn:text>[0..20)</dmn:text>
         </dmn:inputEntry>
         <dmn:inputEntry id="_E08461FF-12B7-4EE9-A3C3-3BF33FBC9C8D">
-          <dmn:text>"cold"</dmn:text>
+          <dmn:text>&quot;cold&quot;</dmn:text>
         </dmn:inputEntry>
         <dmn:inputEntry id="_9B2E79E8-6635-4B75-97B9-69506C0300C3">
           <dmn:text>-</dmn:text>
         </dmn:inputEntry>
         <dmn:outputEntry id="_D32E65C3-F73B-4B26-9E4C-E3461597A444">
-          <dmn:text>"cold day take a coat"</dmn:text>
+          <dmn:text>&quot;cold day take a coat&quot;</dmn:text>
         </dmn:outputEntry>
         <dmn:annotationEntry>
-          <dmn:text/>
+          <dmn:text></dmn:text>
         </dmn:annotationEntry>
       </dmn:rule>
       <dmn:rule id="_BBDF9994-8316-4005-A992-C08C99B21459">
@@ -108,10 +100,10 @@
           <dmn:text>-</dmn:text>
         </dmn:inputEntry>
         <dmn:outputEntry id="_28C1C69D-C3B2-4E33-9F87-638BCB1E6711">
-          <dmn:text>"Risk of rain , migth need an umbrella"</dmn:text>
+          <dmn:text>&quot;Risk of rain , migth need an umbrella&quot;</dmn:text>
         </dmn:outputEntry>
         <dmn:annotationEntry>
-          <dmn:text/>
+          <dmn:text></dmn:text>
         </dmn:annotationEntry>
       </dmn:rule>
       <dmn:rule id="_1194E5A3-E887-4328-B45F-437505E5A054">
@@ -125,16 +117,24 @@
           <dmn:text>-</dmn:text>
         </dmn:inputEntry>
         <dmn:outputEntry id="_FA8B8B64-DF66-4F1F-8AB2-3DF30A97B276">
-          <dmn:text>"Rainy day take an umbrella"</dmn:text>
+          <dmn:text>&quot;Rainy day take an umbrella&quot;</dmn:text>
         </dmn:outputEntry>
         <dmn:annotationEntry>
-          <dmn:text/>
+          <dmn:text></dmn:text>
         </dmn:annotationEntry>
       </dmn:rule>
     </dmn:decisionTable>
   </dmn:decision>
+  <dmn:inputData id="_36088349-4611-4369-97FC-5E46B0148988" name="Name">
+    <dmn:extensionElements />
+    <dmn:variable id="_E0DE7551-39A0-43AE-BF7B-2A37B479C046" name="Name" typeRef="string" />
+  </dmn:inputData>
+  <dmn:inputData id="_293F236F-9AE2-444F-B06C-4BB289C2E1F7" name="Weather">
+    <dmn:extensionElements />
+    <dmn:variable id="_25BB51FA-1D4C-41BA-B438-780FEE74D05E" name="Weather" typeRef="weather" />
+  </dmn:inputData>
   <dmndi:DMNDI>
-    <dmndi:DMNDiagram id="_0EF68C59-6181-4014-AE55-9D59A866DF0F" name="DRG">
+    <dmndi:DMNDiagram id="_0EF68C59-6181-4014-AE55-9D59A866DF0F" name="DRG" useAlternativeInputDataShape="false">
       <di:extension>
         <kie:ComponentsWidthsExtension>
           <kie:ComponentWidths dmnElementRef="_B02844C7-ADA9-44E4-AF6F-72D8003F371D">
@@ -151,52 +151,52 @@
         </kie:ComponentsWidthsExtension>
       </di:extension>
       <dmndi:DMNShape id="dmnshape-drg-_36088349-4611-4369-97FC-5E46B0148988" dmnElementRef="_36088349-4611-4369-97FC-5E46B0148988" isCollapsed="false">
-        <dmndi:DMNStyle>
-          <dmndi:FillColor red="255" green="255" blue="255"/>
-          <dmndi:StrokeColor red="0" green="0" blue="0"/>
-          <dmndi:FontColor red="0" green="0" blue="0"/>
+        <dmndi:DMNStyle id="_83ABF622-D479-46F5-9A2D-55558D6C2BE8">
+          <dmndi:FillColor red="255" green="255" blue="255" />
+          <dmndi:StrokeColor red="0" green="0" blue="0" />
+          <dmndi:FontColor red="0" green="0" blue="0" />
         </dmndi:DMNStyle>
-        <dc:Bounds x="583" y="161" width="100" height="50"/>
-        <dmndi:DMNLabel/>
+        <dc:Bounds x="700" y="280" width="100" height="50" />
+        <dmndi:DMNLabel id="_18374ED7-701E-4A21-B181-238B47E47E7E" />
       </dmndi:DMNShape>
       <dmndi:DMNShape id="dmnshape-drg-_BB80F8D1-787D-4368-B83F-37E44756AFDB" dmnElementRef="_BB80F8D1-787D-4368-B83F-37E44756AFDB" isCollapsed="false">
-        <dmndi:DMNStyle>
-          <dmndi:FillColor red="255" green="255" blue="255"/>
-          <dmndi:StrokeColor red="0" green="0" blue="0"/>
-          <dmndi:FontColor red="0" green="0" blue="0"/>
+        <dmndi:DMNStyle id="_BE730F0F-94FB-41FB-BAA7-B00C8780F780">
+          <dmndi:FillColor red="255" green="255" blue="255" />
+          <dmndi:StrokeColor red="0" green="0" blue="0" />
+          <dmndi:FontColor red="0" green="0" blue="0" />
         </dmndi:DMNStyle>
-        <dc:Bounds x="476" y="1" width="100" height="50"/>
-        <dmndi:DMNLabel/>
+        <dc:Bounds x="476" y="1" width="100" height="50" />
+        <dmndi:DMNLabel id="_A3D4F138-E5D9-4A96-9219-136066B4C4B3" />
       </dmndi:DMNShape>
       <dmndi:DMNShape id="dmnshape-drg-_293F236F-9AE2-444F-B06C-4BB289C2E1F7" dmnElementRef="_293F236F-9AE2-444F-B06C-4BB289C2E1F7" isCollapsed="false">
-        <dmndi:DMNStyle>
-          <dmndi:FillColor red="255" green="255" blue="255"/>
-          <dmndi:StrokeColor red="0" green="0" blue="0"/>
-          <dmndi:FontColor red="0" green="0" blue="0"/>
+        <dmndi:DMNStyle id="_A7F2CB3D-4AA2-4D14-9A22-F69771D30A19">
+          <dmndi:FillColor red="255" green="255" blue="255" />
+          <dmndi:StrokeColor red="0" green="0" blue="0" />
+          <dmndi:FontColor red="0" green="0" blue="0" />
         </dmndi:DMNStyle>
-        <dc:Bounds x="347" y="268" width="100" height="50"/>
-        <dmndi:DMNLabel/>
+        <dc:Bounds x="347" y="268" width="100" height="50" />
+        <dmndi:DMNLabel id="_2C7188F6-E356-4EDD-813F-C0DD0DD80B93" />
       </dmndi:DMNShape>
       <dmndi:DMNShape id="dmnshape-drg-_897EEBD1-28DE-4CA8-8F1B-2D5C1D646FB3" dmnElementRef="_897EEBD1-28DE-4CA8-8F1B-2D5C1D646FB3" isCollapsed="false">
-        <dmndi:DMNStyle>
-          <dmndi:FillColor red="255" green="255" blue="255"/>
-          <dmndi:StrokeColor red="0" green="0" blue="0"/>
-          <dmndi:FontColor red="0" green="0" blue="0"/>
+        <dmndi:DMNStyle id="_D6008E17-6A5E-4838-A89F-57C3AE868A54">
+          <dmndi:FillColor red="255" green="255" blue="255" />
+          <dmndi:StrokeColor red="0" green="0" blue="0" />
+          <dmndi:FontColor red="0" green="0" blue="0" />
         </dmndi:DMNStyle>
-        <dc:Bounds x="348" y="125" width="100" height="50"/>
-        <dmndi:DMNLabel/>
+        <dc:Bounds x="348" y="125" width="100" height="50" />
+        <dmndi:DMNLabel id="_6EEB289B-64AE-4501-92C4-44BF437A5429" />
       </dmndi:DMNShape>
       <dmndi:DMNEdge id="dmnedge-drg-_DE5E250C-A82D-4905-BC2D-CBC51BA4CCD5-AUTO-SOURCE-AUTO-TARGET" dmnElementRef="_DE5E250C-A82D-4905-BC2D-CBC51BA4CCD5">
-        <di:waypoint x="633" y="161"/>
-        <di:waypoint x="526" y="51"/>
+        <di:waypoint x="750" y="280" />
+        <di:waypoint x="526" y="51" />
       </dmndi:DMNEdge>
       <dmndi:DMNEdge id="dmnedge-drg-_46961050-0790-4936-B4B4-2466DC5D7AB2" dmnElementRef="_46961050-0790-4936-B4B4-2466DC5D7AB2">
-        <di:waypoint x="398" y="150"/>
-        <di:waypoint x="476" y="26"/>
+        <di:waypoint x="398" y="150" />
+        <di:waypoint x="476" y="26" />
       </dmndi:DMNEdge>
       <dmndi:DMNEdge id="dmnedge-drg-_375FD8DB-25FE-4E46-BED5-8DFC59109263-AUTO-SOURCE-AUTO-TARGET" dmnElementRef="_375FD8DB-25FE-4E46-BED5-8DFC59109263">
-        <di:waypoint x="397" y="268"/>
-        <di:waypoint x="398" y="175"/>
+        <di:waypoint x="397" y="268" />
+        <di:waypoint x="398" y="175" />
       </dmndi:DMNEdge>
     </dmndi:DMNDiagram>
   </dmndi:DMNDI>
