@@ -1,0 +1,17 @@
+[
+    [
+        "name" : "BalamirTestFunction",
+        "displayName" : "BalamirTestFunction",
+        "category" : "Custom Services",
+        "description" : "",
+        "defaultHandler": "mvel: new com.bala.test.BalamirWorkItemHandler()",
+        "parameters" : [
+            "FirstName" : new StringDataType(),
+            "LastName" : new StringDataType()
+        ],
+        "results" : [
+            "FullName" : new StringDataType()
+        ],
+        "icon" : "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAbUlEQVR4nGNgwANyJP//B2EGckEOKQbY3nz9Hx0rMhwBY2xyw90Aiy1P/ptMvAc3AMQGiRFtgNXJF/9VFU/BDVCRO/nf+tgL0rxguffZfxWRE/+VhY7/t9z1lLwwsFj3GIzJDkRbPHg4GjBgAAC9dqbVtUNrQgAAAABJRU5ErkJggg=="
+    ]
+]

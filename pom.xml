@@ -43,12 +43,12 @@
 
   <dependencies>
 
-    <!-- ILMT -->
+    <!-- ILMT
     <dependency>
       <groupId>com.ibm.bamoe</groupId>
       <artifactId>bamoe-ilmt-compliance-quarkus-dmoe</artifactId>
     </dependency>
-
+ -->
     <!-- Kogito core -->
     <dependency>
       <groupId>org.drools</groupId>
@@ -68,11 +68,13 @@
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-resteasy-jackson</artifactId>
     </dependency>
+
+    <!--
     <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-oidc</artifactId>
     </dependency>
-
+-->
     <!-- Quarkus Utils -->
     <dependency>
       <groupId>io.quarkus</groupId>
@@ -90,12 +92,13 @@
       <scope>test</scope>
     </dependency>
 
-    <!-- Kogito test -->
+    <!-- Kogito test 
     <dependency>
       <groupId>org.kie.kogito</groupId>
       <artifactId>kogito-scenario-simulation</artifactId>
       <scope>test</scope>
     </dependency>
+    -->
   </dependencies>
 
   <build>
